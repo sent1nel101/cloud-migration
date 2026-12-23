@@ -65,8 +65,8 @@ test("rejects missing job title", async ({ page }) => {
   // Fill the current job title.
   await page.locator('input[name="currentRole"]').fill("")
 
-  // Fill yearsExperience with current value from array.
-  await page.locator('input[name="yearsExperience"]').fill(String(5))
+  // Fill yearsExperience with the value 5.
+  await page.locator('input[name="yearsExperience"]').fill("5")
 
   // Fill goals with 'Become a software developer'.
   await page
@@ -74,9 +74,9 @@ test("rejects missing job title", async ({ page }) => {
     .fill("Become a software developer")
 
   // Check that the currentRole input is invalid.
-  const experience = page.locator('input[name="currentRole"]')
+  const currentRole = page.locator('input[name="currentRole"]')
   expect(
-    await experience.evaluate((input: HTMLInputElement) =>
+    await currentRole.evaluate((input: HTMLInputElement) =>
       input.checkValidity(),
     ),
   ).toBe(false)
