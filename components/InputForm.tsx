@@ -60,7 +60,7 @@ export default function InputForm({
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { name, value } = e.target
     setFormData((prev) => ({
@@ -95,12 +95,18 @@ export default function InputForm({
 
   /**
    * Validates form and calls onSubmit callback.
-   * Requires: currentRole and yearsExperience > 0.
+   * Requires: currentRole and 0 <= yearsExperience <= 70.
    */
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!formData.currentRole || formData.yearsExperience === 0) {
-      alert("Please fill in all required fields")
+    if (
+      !formData.currentRole ||
+      formData.yearsExperience < 0 ||
+      formData.yearsExperience > 70
+    ) {
+      alert(
+        "Please fill in all required fields and ensure years of experience is between 0 and 70.",
+      )
       return
     }
     onSubmit(formData)
