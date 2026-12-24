@@ -216,14 +216,15 @@ export async function POST(request: NextRequest) {
       console.log(
         `Rate limit exceeded for ${identifier}: ${rateLimitResult.resetIn}ms remaining`,
       )
+      const retryAfterSeconds = Math.ceil(rateLimitResult.resetIn / 1000)
       return NextResponse.json(
         {
           error: "Too many requests. Please try again later.",
-          retryAfter: Math.ceil(rateLimitResult.resetIn / 1000),
+          retryAfter: retryAfterSeconds,
         },
         {
           status: 429,
-          headers: { "Retry-After": rateLimitResult.resetIn.toString() },
+          headers: { "Retry-After": retryAfterSeconds.toString() },
         },
       )
     }
@@ -332,7 +333,10 @@ export async function POST(request: NextRequest) {
         ...roadmap,
         roadmapId: savedRoadmap?.id, // Include ID if saved
       },
-      { status: 200, headers: { "X-Roadmap-Cache": cacheHit ? "HIT" : "MISS" } },
+      {
+        status: 200,
+        headers: { "X-Roadmap-Cache": cacheHit ? "HIT" : "MISS" },
+      },
     )
   } catch (error) {
     // Comprehensive error handling with specific messages
