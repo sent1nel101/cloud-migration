@@ -30,7 +30,7 @@ for (const years of [0, 1, 69, 70]) {
     expect(request.postDataJSON().yearsExperience).toBe(years)
   })
 }
-for (const years of [-1, 71]) {
+for (const years of [-1, 5.5, 71]) {
   test(`rejects ${years} years of experience`, async ({ page }) => {
     await page.route("**/api/roadmap", (route) =>
       route.fulfill({ status: 503, json: { error: "Mock response" } }),
@@ -77,6 +77,32 @@ test("rejects missing job title", async ({ page }) => {
   const currentRole = page.locator('input[name="currentRole"]')
   expect(
     await currentRole.evaluate((input: HTMLInputElement) =>
+      input.checkValidity(),
+    ),
+  ).toBe(false)
+})
+
+test("rejects missing years of experience", async ({ page }) => {
+  await page.route("**/api/roadmap", (route) =>
+    route.fulfill({ status: 503, json: { error: "Mock response" } }),
+  )
+  await page.goto("/")
+  // Fill the current job title.
+  await page.locator('input[name="currentRole"]').fill("Recent graduate")
+
+  // Fill yearsExperience with an empty value.
+  await page.locator('input[name="yearsExperience"]').fill("")
+
+  // Fill goals with 'Become a software developer'.
+  await page
+    .locator('textarea[name="goals"]')
+    .fill("Become a software developer")
+
+  // Check that the yearsExperience input is invalid.
+  const yearsExperience = page.locator('input[name="yearsExperience"]')
+  await expect(yearsExperience).toHaveValue("")
+  expect(
+    await yearsExperience.evaluate((input: HTMLInputElement) =>
       input.checkValidity(),
     ),
   ).toBe(false)
