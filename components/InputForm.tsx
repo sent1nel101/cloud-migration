@@ -14,6 +14,10 @@
 import { useState, useEffect } from "react"
 import type { CareerInput } from "@/types/index"
 
+// Define a type for form input that allows yearsExperience to be a number or an empty string for validation purposes.
+type FormInput = Omit<CareerInput, "yearsExperience"> & {
+  yearsExperience: number | ""
+}
 interface InputFormProps {
   /** Callback function to handle form submission with validated data */
   onSubmit: (data: CareerInput) => void
@@ -29,7 +33,7 @@ export default function InputForm({
   initialValues,
 }: InputFormProps) {
   // Main form state - mirrors CareerInput interface
-  const [formData, setFormData] = useState<CareerInput>({
+  const [formData, setFormData] = useState<FormInput>({
     currentRole: initialValues?.currentRole || "",
     yearsExperience: initialValues?.yearsExperience || 0,
     goals: initialValues?.goals || "",
@@ -65,7 +69,12 @@ export default function InputForm({
     const { name, value } = e.target
     setFormData((prev) => ({
       ...prev,
-      [name]: name === "yearsExperience" ? parseInt(value) || 0 : value,
+      [name]:
+        name === "yearsExperience"
+          ? value === ""
+            ? ""
+            : Number(value)
+          : value,
     }))
   }
 
@@ -98,18 +107,21 @@ export default function InputForm({
    * Requires: currentRole and 0 <= yearsExperience <= 70.
    */
   const handleSubmit = (e: React.FormEvent) => {
+    const { yearsExperience } = formData
     e.preventDefault()
     if (
       !formData.currentRole ||
-      formData.yearsExperience < 0 ||
-      formData.yearsExperience > 70
+      yearsExperience === "" ||
+      !Number.isInteger(yearsExperience) ||
+      yearsExperience < 0 ||
+      yearsExperience > 70
     ) {
       alert(
         "Please fill in all required fields and ensure years of experience is between 0 and 70.",
       )
       return
     }
-    onSubmit(formData)
+    onSubmit({ ...formData, yearsExperience })
   }
 
   return (
