@@ -43,9 +43,11 @@ const client = new Anthropic({
 
 // Single place to change the model. claude-3-haiku-20240307 was retired on
 // 2026-04-19, so the default is the current Haiku.
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-haiku-4-5-20251001"
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5"
 
 const FALLBACK_TARGET_ROLE = "Career Transition Specialist"
+
+class AIProviderUnavailableError extends Error {}
 
 /**
  * Extracts a target role from the user's goal statement.
@@ -64,7 +66,10 @@ async function extractTargetRoleFromGoals(
   try {
     const response = await client.messages.create({
       model: MODEL,
-      max_tokens: 20,
+      max_tokens: 64,
+      thinking: {
+        type: "disabled",
+      },
       messages: [
         {
           role: "user",
@@ -86,10 +91,13 @@ Examples: "Registered Nurse", "Electrician", "High School Teacher", "Financial A
       .replace(/["'`]/g, "")
       .trim()
 
-    return targetRole || FALLBACK_TARGET_ROLE
-  } catch (error) {
-    console.error("Error extracting target role:", error)
-    return FALLBACK_TARGET_ROLE
+    if (!targetRole || response.stop_reason === "max_tokens") {
+      throw new AIProviderUnavailableError()
+    }
+    return targetRole
+  } catch {
+    console.error("AI target-role inference failed")
+    throw new AIProviderUnavailableError()
   }
 }
 
@@ -104,7 +112,7 @@ async function fetchRoadmapContent(
 ): Promise<Partial<RoadmapAIContent>> {
   const message = await client.messages.create({
     model: MODEL,
-    max_tokens: 2000,
+    max_tokens: 3000,
     tools: [ROADMAP_CONTENT_TOOL],
     tool_choice: { type: "tool", name: ROADMAP_CONTENT_TOOL.name },
     messages: [
@@ -163,12 +171,15 @@ async function generateRoadmapWithAI(
   }
 
   console.log("Roadmap cache MISS - calling Claude")
-  let aiContent: Partial<RoadmapAIContent> = {}
+  let aiContent: Partial<RoadmapAIContent>
   try {
     aiContent = await fetchRoadmapContent(input.currentRole, targetRole)
-  } catch (error) {
-    // Degrade to the template rather than failing the request
-    console.error("Error fetching roadmap content from Claude:", error)
+    if (Object.keys(aiContent).length === 0) {
+      throw new AIProviderUnavailableError()
+    }
+  } catch {
+    console.error("AI roadmap content generation failed")
+    throw new AIProviderUnavailableError()
   }
 
   // Only cache complete content; partial results get regenerated next time
@@ -339,6 +350,15 @@ export async function POST(request: NextRequest) {
       },
     )
   } catch (error) {
+    if (error instanceof AIProviderUnavailableError) {
+      return NextResponse.json(
+        {
+          error:
+            "Roadmap generation is temporarily unavailable. Please try again later.",
+        },
+        { status: 503 },
+      )
+    }
     // Comprehensive error handling with specific messages
     console.error("Error in roadmap generation:", error)
 
