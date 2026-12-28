@@ -207,7 +207,7 @@ export default function PricingSection() {
                 </li>
                 <li className="pricing-feature">
                   <span className="pricing-check">✓</span>
-                  <span>Certification roadmap by ROI</span>
+                  <span>Professional community resources</span>
                 </li>
                 <li className="pricing-feature">
                   <span className="pricing-check">✓</span>

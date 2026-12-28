@@ -13,7 +13,7 @@ Input your current role, experience, and goals—our AI analyzes your profile an
 - **Role Recommendations**: Explore alternative careers with salary data
 - **Learning Resources**: Courses, certifications or licenses, and communities for your target career
 - **Printable Roadmap**: Download and share your plan
-- **Multiple Tiers**: From free basic roadmaps to premium AI-optimized resumes
+- **Multiple Tiers**: From free basic roadmaps to premium resume guidance
 
 ## Getting Started
 
@@ -34,10 +34,10 @@ Perfect for serious career changers. Includes everything in Free plus:
 
 ### Premium Tier ($59)
 Complete career transformation. Includes everything in Professional plus:
-- AI-powered resume rewrite
-- Multiple resume versions for different roles
+- Personalized resume guidance
+- Four resume guidance templates for different types of employers
 - LinkedIn profile optimization
-- Certification roadmap by ROI
+- Professional community resources
 - One free revision within 3 months
 
 ## Features
@@ -55,7 +55,7 @@ Complete career transformation. Includes everything in Professional plus:
 ### Coming Soon
 - Resume file upload and analysis
 - Email notifications for milestone reminders
-- Premium resume optimization with AI
+- Full AI-assisted resume rewriting from uploaded documents
 - Community features and peer connections
 
 ## Pages & Content
@@ -79,7 +79,7 @@ We offer a **30-day refund window** with the following structure:
 | Technical Error | 100% | Our system failed to deliver |
 | Content Delivered | 0-15% | We keep the bulk to cover usage and processing fees |
 
-To request a refund, email **support@clouddesigns.com** with your order details and reason. Our team will review your request and arrange the refund accordingly.
+To request a refund, email **contact@darecmcdaniel.info** with your order details and reason. Our team will review your request and arrange the refund accordingly.
 
 ## Payment & Billing
 
@@ -101,7 +101,7 @@ For complete details, see our [Privacy Policy](/privacy).
 ## Support
 
 Have questions? We're here to help:
-- **Email**: support@clouddesigns.com
+- **Email**: contact@darecmcdaniel.info
 - **FAQ**: [Visit our FAQ page](/faq)
 - **Contact Form**: [Get in touch](/contact)
 

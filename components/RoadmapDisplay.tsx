@@ -26,7 +26,7 @@ interface RoadmapDisplayProps {
 }
 
 export default function RoadmapDisplay({ roadmap }: RoadmapDisplayProps) {
-  // Track which resume version is selected (for Premium tier)
+  // Track which resume guidance template is selected (for Premium tier)
   const [selectedResumeIdx, setSelectedResumeIdx] = useState(0)
 
   /**

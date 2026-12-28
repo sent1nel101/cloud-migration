@@ -286,8 +286,8 @@ export default function Terms() {
             </ul>
             <p>
               To request a refund within 30 days of purchase, email{" "}
-              <a href="mailto:support@clouddesigns.com">
-                support@clouddesigns.com
+              <a href="mailto:contact@darecmcdaniel.info">
+                contact@darecmcdaniel.info
               </a>{" "}
               with your order details and refund reason. Our team will review
               your request and arrange the refund accordingly.
