@@ -43,7 +43,7 @@ const faqSections = [
       {
         question: "What does Premium include?",
         answer:
-          "Premium includes the Professional features plus resume guidance organized into four different approaches, LinkedIn profile suggestions, career transition guidance, and relevant professional community resources.",
+          "Premium includes the Professional features plus four personalized résumé guidance templates, LinkedIn profile optimization suggestions, career transition guidance, and relevant professional community resources.",
       },
       {
         question: "Are paid upgrades subscriptions?",

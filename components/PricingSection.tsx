@@ -145,7 +145,7 @@ export default function PricingSection() {
                 <li className="pricing-feature">
                   <span className="pricing-check">✗</span>
                   <span style={{ color: "var(--text-secondary)" }}>
-                    AI-powered resume rewrite
+                    Personalized resume guidance
                   </span>
                 </li>
               </ul>
@@ -191,11 +191,11 @@ export default function PricingSection() {
                 </li>
                 <li className="pricing-feature">
                   <span className="pricing-check">✓</span>
-                  <span>AI-powered resume rewrite</span>
+                  <span>Personalized resume guidance</span>
                 </li>
                 <li className="pricing-feature">
                   <span className="pricing-check">✓</span>
-                  <span>Multiple resume versions</span>
+                  <span>Four resume guidance templates</span>
                 </li>
                 <li className="pricing-feature">
                   <span className="pricing-check">✓</span>

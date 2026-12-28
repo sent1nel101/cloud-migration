@@ -315,7 +315,8 @@ function HomeContent() {
                   <h3>Upgrade When Ready</h3>
                   <p>
                     Start free and upgrade to Professional or Premium later for
-                    AI-powered resume rewrites and advanced recommendations.
+                    personalized resume guidance templates and advanced
+                    recommendations.
                   </p>
                 </div>
               </div>

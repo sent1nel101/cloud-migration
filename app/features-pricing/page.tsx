@@ -32,7 +32,9 @@ export default function FeaturesPricing() {
 
     // Check if user can upgrade to this tier
     if (!canUpgradeToTier(userTier, tier)) {
-      alert("You cannot downgrade to a lower tier. Please contact support if you need to modify your plan.")
+      alert(
+        "You cannot downgrade to a lower tier. Please contact support if you need to modify your plan.",
+      )
       return
     }
 
@@ -48,8 +50,8 @@ export default function FeaturesPricing() {
 
           <section className="intro-section">
             <p>
-              FutureMap provides comprehensive AI-powered career planning
-              at every stage. Choose the plan that's right for you.
+              FutureMap provides comprehensive AI-powered career planning at
+              every stage. Choose the plan that's right for you.
             </p>
           </section>
 
@@ -88,7 +90,11 @@ export default function FeaturesPricing() {
                   onClick={() => handleUpgrade("FREE")}
                   className="pricing-button"
                   disabled={shouldDisableTierButton(userTier, "FREE")}
-                  style={shouldDisableTierButton(userTier, "FREE") ? { opacity: 0.6, cursor: "not-allowed" } : {}}
+                  style={
+                    shouldDisableTierButton(userTier, "FREE")
+                      ? { opacity: 0.6, cursor: "not-allowed" }
+                      : {}
+                  }
                 >
                   {getTierButtonText(userTier, "FREE")}
                 </button>
@@ -112,18 +118,24 @@ export default function FeaturesPricing() {
                   <p className="feature-intro">Detailed roadmap + resources</p>
                   <ul>
                     <li>✓ Everything in Free</li>
-                    <li>✓ Course &amp; training links for your target career</li>
+                    <li>
+                      ✓ Course &amp; training links for your target career
+                    </li>
                     <li>✓ Portfolio project ideas</li>
                     <li>✓ Skills gap prioritized by demand</li>
                     <li>✓ Resume tailoring suggestions</li>
-                    <li>✗ AI-powered resume rewrite</li>
+                    <li>✗ Personalized resume guidance</li>
                   </ul>
                 </div>
                 <button
                   onClick={() => handleUpgrade("PROFESSIONAL")}
                   className="pricing-button pricing-button-primary"
                   disabled={shouldDisableTierButton(userTier, "PROFESSIONAL")}
-                  style={shouldDisableTierButton(userTier, "PROFESSIONAL") ? { opacity: 0.6, cursor: "not-allowed" } : {}}
+                  style={
+                    shouldDisableTierButton(userTier, "PROFESSIONAL")
+                      ? { opacity: 0.6, cursor: "not-allowed" }
+                      : {}
+                  }
                 >
                   {getTierButtonText(userTier, "PROFESSIONAL")}
                 </button>
@@ -148,7 +160,7 @@ export default function FeaturesPricing() {
                   </p>
                   <ul>
                     <li>✓ Everything in Professional</li>
-                    <li>✓ AI-powered resume rewrite</li>
+                    <li>✓ Personalized resume guidance</li>
                     <li>✓ Multiple resume versions</li>
                     <li>✓ LinkedIn profile optimization</li>
                     <li>✓ Certification roadmap by ROI</li>
@@ -159,7 +171,11 @@ export default function FeaturesPricing() {
                   onClick={() => handleUpgrade("PREMIUM")}
                   className="pricing-button"
                   disabled={shouldDisableTierButton(userTier, "PREMIUM")}
-                  style={shouldDisableTierButton(userTier, "PREMIUM") ? { opacity: 0.6, cursor: "not-allowed" } : {}}
+                  style={
+                    shouldDisableTierButton(userTier, "PREMIUM")
+                      ? { opacity: 0.6, cursor: "not-allowed" }
+                      : {}
+                  }
                 >
                   {getTierButtonText(userTier, "PREMIUM")}
                 </button>
@@ -239,8 +255,8 @@ export default function FeaturesPricing() {
                   <div className="feature-item">
                     <h4>Experience &amp; Portfolio Ideas</h4>
                     <p>
-                      Ideas for projects, volunteering, and work samples to build during your
-                      transition
+                      Ideas for projects, volunteering, and work samples to
+                      build during your transition
                     </p>
                   </div>
                   <div className="feature-item">
@@ -254,7 +270,6 @@ export default function FeaturesPricing() {
                       role
                     </p>
                   </div>
-
                 </div>
               </div>
 
@@ -266,15 +281,17 @@ export default function FeaturesPricing() {
                     <p>All Professional tier features included</p>
                   </div>
                   <div className="feature-item">
-                    <h4>AI-Powered Resume Rewrite</h4>
+                    <h4>Personalized Resume Guidance</h4>
                     <p>
-                      Get an AI-optimized resume tailored to your target role
+                      Get personalized suggestions for tailoring your resume to
+                      your target role
                     </p>
                   </div>
                   <div className="feature-item">
-                    <h4>Multiple Resume Versions</h4>
+                    <h4>Four Resume Guidance Templates</h4>
                     <p>
-                      Generate multiple resume versions for different job types
+                      Explore four approaches to presenting your experience to
+                      different employers
                     </p>
                   </div>
                   <div className="feature-item">
@@ -290,7 +307,6 @@ export default function FeaturesPricing() {
                       Recommended certifications ranked by return on investment
                     </p>
                   </div>
-
                 </div>
               </div>
             </div>
@@ -335,14 +351,14 @@ export default function FeaturesPricing() {
                     <td>✓</td>
                   </tr>
                   <tr>
-                     <td>Printable PDF Roadmap</td>
-                     <td>✓</td>
-                     <td>✓</td>
-                     <td>✓</td>
-                   </tr>
+                    <td>Printable PDF Roadmap</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                  </tr>
 
-                   <tr>
-                     <td>Course &amp; Training Links</td>
+                  <tr>
+                    <td>Course &amp; Training Links</td>
                     <td></td>
                     <td>✓</td>
                     <td>✓</td>
@@ -366,13 +382,13 @@ export default function FeaturesPricing() {
                     <td>✓</td>
                   </tr>
                   <tr>
-                    <td>AI-Powered Resume Rewrite</td>
+                    <td>Personalized Resume Guidance</td>
                     <td></td>
                     <td></td>
                     <td>✓</td>
                   </tr>
                   <tr>
-                    <td>Multiple Resume Versions</td>
+                    <td>Four Resume Guidance Templates</td>
                     <td></td>
                     <td></td>
                     <td>✓</td>
@@ -383,7 +399,6 @@ export default function FeaturesPricing() {
                     <td></td>
                     <td>✓</td>
                   </tr>
-
                 </tbody>
               </table>
             </div>
@@ -417,12 +432,23 @@ export default function FeaturesPricing() {
                 We offer a 30-day refund window with the following structure:
               </p>
               <ul style={{ marginLeft: "20px" }}>
-                <li><strong>Before Processing (100%):</strong> No work has been done yet</li>
-                <li><strong>Technical Error (100%):</strong> Your system failed to deliver</li>
-                <li><strong>Content Delivered (0-15%):</strong> We keep the bulk to cover usage and processing fees</li>
+                <li>
+                  <strong>Before Processing (100%):</strong> No work has been
+                  done yet
+                </li>
+                <li>
+                  <strong>Technical Error (100%):</strong> Your system failed
+                  to deliver
+                </li>
+                <li>
+                  <strong>Content Delivered (0-15%):</strong> We keep the bulk
+                  to cover usage and processing fees
+                </li>
               </ul>
               <p>
-                To request a refund, email support@clouddesigns.com with your reason. Our team will review your request and arrange the refund accordingly.
+                To request a refund, email support@clouddesigns.com with your
+                reason. Our team will review your request and arrange the
+                refund accordingly.
               </p>
             </div>
 
