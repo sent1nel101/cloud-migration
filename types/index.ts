@@ -21,7 +21,7 @@ export interface CareerInput {
  * User tier levels for access control
  * FREE: Basic roadmap generation (no credit card)
  * PROFESSIONAL: Full roadmap + curated resources ($39 one-time)
- * PREMIUM: Everything + AI resume + LinkedIn optimization ($59 one-time)
+ * PREMIUM: Everything + resume guidance templates + LinkedIn optimization ($59 one-time)
  */
 export type UserTier = "FREE" | "PROFESSIONAL" | "PREMIUM"
 
@@ -124,19 +124,19 @@ export interface ProfessionalTierContent {
 
 /**
  * Resume variant with type, description, and content.
- * Premium tier users get 4 different resume versions for different job types.
+ * Premium tier users get 4 resume guidance templates for different types of employers.
  */
 export interface ResumeVariant {
   /** Resume type (e.g., "Tech-Focused", "General/Versatile", "Startup-Focused", "Enterprise-Focused") */
   type: string
   /** Description of what this version emphasizes */
   description: string
-  /** The actual resume content rewritten for this type */
+  /** Resume guidance for this approach */
   content: string
 }
 
 /**
- * Premium tier exclusive content (AI resume rewrite, LinkedIn optimization, coaching insights)
+ * Premium tier exclusive content (resume guidance, LinkedIn optimization, coaching insights)
  */
 export interface PremiumTierContent {
   /** Array of 3-4 resume variants for different job types */

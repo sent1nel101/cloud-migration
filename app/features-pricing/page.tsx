@@ -161,9 +161,9 @@ export default function FeaturesPricing() {
                   <ul>
                     <li>✓ Everything in Professional</li>
                     <li>✓ Personalized resume guidance</li>
-                    <li>✓ Multiple resume versions</li>
+                    <li>✓ Four resume guidance templates</li>
                     <li>✓ LinkedIn profile optimization</li>
-                    <li>✓ Certification roadmap by ROI</li>
+                    <li>✓ Professional community resources</li>
                     <li>✓ One revision/update (3 months)</li>
                   </ul>
                 </div>
@@ -302,9 +302,9 @@ export default function FeaturesPricing() {
                     </p>
                   </div>
                   <div className="feature-item">
-                    <h4>Certification Roadmap by ROI</h4>
+                    <h4>Professional Community Resources</h4>
                     <p>
-                      Recommended certifications ranked by return on investment
+                      Links to relevant professional communities for your target career
                     </p>
                   </div>
                 </div>
@@ -413,7 +413,7 @@ export default function FeaturesPricing() {
               <p>
                 Yes. The free tier gives you access to your complete 4-phase
                 career roadmap, skill gap analysis, and timeline forever. No
-                credit card needed, no limits.
+                credit card needed. Roadmap generation is subject to usage limits.
               </p>
             </div>
 
@@ -421,8 +421,8 @@ export default function FeaturesPricing() {
               <h3>Can I upgrade later?</h3>
               <p>
                 Absolutely. Start with the free tier and upgrade to
-                Professional or Premium anytime. Your roadmap data will be
-                saved.
+                Professional or Premium anytime. Sign in to save your roadmaps
+                in your dashboard.
               </p>
             </div>
 
@@ -446,7 +446,7 @@ export default function FeaturesPricing() {
                 </li>
               </ul>
               <p>
-                To request a refund, email support@clouddesigns.com with your
+                To request a refund, email contact@darecmcdaniel.info with your
                 reason. Our team will review your request and arrange the
                 refund accordingly.
               </p>

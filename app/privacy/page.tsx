@@ -84,7 +84,7 @@ export default function Privacy() {
 
         <ul>
            <li>
-             <strong>Service Providers:</strong> Payment processors (Stripe), hosting providers (Vercel, Supabase), email services, analytics services. All bound by confidentiality agreements.
+             <strong>Service Providers:</strong> AI processing (Anthropic), payment processors (Stripe), hosting providers (Vercel, Supabase), email services, analytics services. All bound by confidentiality agreements.
            </li>
            <li>
              <strong>Business Partners:</strong> If you explicitly authorize integrations or third-party connections to your account.

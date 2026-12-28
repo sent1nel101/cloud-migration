@@ -288,7 +288,7 @@ function HomeContent() {
                 >
                   <h3>Save Multiple Roadmaps</h3>
                   <p>
-                    Generate and save unlimited career roadmaps. Compare
+                    Generate and save multiple career roadmaps. Compare
                     different career paths and come back to them anytime.
                   </p>
                 </div>

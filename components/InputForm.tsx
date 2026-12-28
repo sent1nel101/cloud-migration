@@ -258,7 +258,8 @@ export default function InputForm({
         className="text-center text-sm"
         style={{ color: "var(--text-tertiary)" }}
       >
-        Your data is used only to generate your roadmap and is not stored.
+        Your information is used to generate your roadmap. Sign in to save your
+        roadmaps. See our <a href="/privacy">Privacy Policy</a> for details.
       </p>
     </form>
   )
