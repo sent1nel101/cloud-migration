@@ -174,8 +174,9 @@ export default function About() {
             <div className="difference-item">
               <h3>💰 Honest Pricing</h3>
               <p>
-                Free tier is genuinely free forever. Professional ($39) and Premium ($129) are one-time payments with
-                no hidden fees or recurring charges.
+                Free tier is genuinely free forever. Professional ($39) and
+                Premium ($59) are one-time payments with no hidden fees or
+                recurring charges.
               </p>
             </div>
 

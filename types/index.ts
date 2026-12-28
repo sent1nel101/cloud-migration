@@ -4,36 +4,36 @@
  */
 export interface CareerInput {
   /** Current job title (required) */
-  currentRole: string;
+  currentRole: string
   /** Years of professional experience (required, 0-70) */
-  yearsExperience: number;
+  yearsExperience: number
   /** Array of professional skills (optional, 3-5 recommended) */
-  skills?: string[];
+  skills?: string[]
   /** Desired career goals or direction (required) */
-  goals: string;
+  goals: string
   /** Highest level of education completed (optional) */
-  educationLevel?: string;
+  educationLevel?: string
   /** Resume file for future parsing (optional, for Phase 2) */
-  resume?: File;
+  resume?: File
 }
 
 /**
  * User tier levels for access control
  * FREE: Basic roadmap generation (no credit card)
  * PROFESSIONAL: Full roadmap + curated resources ($39 one-time)
- * PREMIUM: Everything + AI resume + LinkedIn optimization ($129 one-time)
+ * PREMIUM: Everything + AI resume + LinkedIn optimization ($59 one-time)
  */
-export type UserTier = "FREE" | "PROFESSIONAL" | "PREMIUM";
+export type UserTier = "FREE" | "PROFESSIONAL" | "PREMIUM"
 
 /**
  * Extended Next-Auth session user type with tier information
  */
 export interface SessionUser {
-  id: string;
-  email: string;
-  name?: string;
-  image?: string;
-  tier: UserTier;
+  id: string
+  email: string
+  name?: string
+  image?: string
+  tier: UserTier
 }
 
 /**
@@ -42,15 +42,15 @@ export interface SessionUser {
  */
 export interface Milestone {
   /** Phase number (1-4) */
-  phase: number;
+  phase: number
   /** Title describing the phase focus */
-  title: string;
+  title: string
   /** Detailed description of phase objectives */
-  description: string;
+  description: string
   /** Ordered list of actionable tasks for this phase */
-  tasks: string[];
+  tasks: string[]
   /** Estimated duration in months */
-  duration_months: number;
+  duration_months: number
 }
 
 /**
@@ -59,13 +59,13 @@ export interface Milestone {
  */
 export interface RecommendedRole {
   /** Job title (e.g., "Registered Nurse", "Project Manager") */
-  title: string;
+  title: string
   /** Description of the role and responsibilities */
-  description: string;
+  description: string
   /** Market demand level (Very High, High, Medium, Low) */
-  demand: string;
+  demand: string
   /** Expected salary range (e.g., "$100K - $160K") */
-  salary_range: string;
+  salary_range: string
 }
 
 /**
@@ -74,15 +74,15 @@ export interface RecommendedRole {
  */
 export interface CertificationWithROI {
   /** Certification name (e.g., "AWS Solutions Architect") */
-  cert: string;
+  cert: string
   /** ROI score 0-100 (higher = better return on investment) */
-  roi: number;
+  roi: number
   /** Cost in dollars */
-  cost: number;
+  cost: number
   /** Expected salary increase (e.g., "+$15K") */
-  salary_impact: string;
+  salary_impact: string
   /** Estimated time to complete in months */
-  time_months: number;
+  time_months: number
 }
 
 /**
@@ -92,34 +92,34 @@ export interface CertificationWithROI {
 export interface ResourceCategories {
   courses: {
     /** Essential courses to get started (free or low-cost) */
-    essential: string[];
+    essential: string[]
     /** Advanced courses for deeper expertise */
-    advanced: string[];
-  };
+    advanced: string[]
+  }
   /** Industry-recognized certifications (free tier) or objects with ROI (premium) */
-  certifications: (string | CertificationWithROI)[];
+  certifications: (string | CertificationWithROI)[]
   /** Online communities and networking resources */
-  communities: string[];
+  communities: string[]
 }
 
 /**
  * Resource link with name and URL
  */
 export interface ResourceLink {
-  name: string;
-  url: string;
-  platform?: string;
+  name: string
+  url: string
+  platform?: string
 }
 
 /**
  * Professional tier exclusive content (curated courses, resume suggestions, portfolio ideas)
  */
 export interface ProfessionalTierContent {
-  curated_courses?: string[];
-  courses?: ResourceLink[];
-  certifications?: ResourceLink[];
-  resume_suggestions: string[];
-  portfolio_ideas: string[];
+  curated_courses?: string[]
+  courses?: ResourceLink[]
+  certifications?: ResourceLink[]
+  resume_suggestions: string[]
+  portfolio_ideas: string[]
 }
 
 /**
@@ -128,11 +128,11 @@ export interface ProfessionalTierContent {
  */
 export interface ResumeVariant {
   /** Resume type (e.g., "Tech-Focused", "General/Versatile", "Startup-Focused", "Enterprise-Focused") */
-  type: string;
+  type: string
   /** Description of what this version emphasizes */
-  description: string;
+  description: string
   /** The actual resume content rewritten for this type */
-  content: string;
+  content: string
 }
 
 /**
@@ -140,11 +140,11 @@ export interface ResumeVariant {
  */
 export interface PremiumTierContent {
   /** Array of 3-4 resume variants for different job types */
-  resumes: ResumeVariant[];
-  linkedin_optimization: string[];
-  career_coaching_insights: string[];
+  resumes: ResumeVariant[]
+  linkedin_optimization: string[]
+  career_coaching_insights: string[]
   /** Communities and networking groups with links */
-  communities?: ResourceLink[];
+  communities?: ResourceLink[]
 }
 
 /**
@@ -154,30 +154,30 @@ export interface PremiumTierContent {
  */
 export interface Roadmap {
   /** Formatted title showing the career transition path */
-  title: string;
+  title: string
   /** 2-3 sentence overview of the entire roadmap */
-  summary: string;
+  summary: string
   /** Timeline information for the transition journey */
   timeline: {
     /** Total months needed to complete the roadmap */
-    total_months: number;
+    total_months: number
     /** ISO date string for roadmap start */
-    start_date: string;
+    start_date: string
     /** ISO date string for estimated completion */
-    estimated_completion: string;
-  };
+    estimated_completion: string
+  }
   /** Array of 4 phases, each 3-9 months long */
-  milestones: Milestone[];
+  milestones: Milestone[]
   /** List of technical/professional skills to develop */
-  skill_gaps: string[];
+  skill_gaps: string[]
   /** Array of 3-4 recommended career paths */
-  recommended_roles: RecommendedRole[];
+  recommended_roles: RecommendedRole[]
   /** Learning resources organized by type */
-  resource_categories: ResourceCategories;
+  resource_categories: ResourceCategories
   /** Professional tier exclusive content (if user has PROFESSIONAL tier) */
-  professional_tier_content?: ProfessionalTierContent;
+  professional_tier_content?: ProfessionalTierContent
   /** Premium tier exclusive content (if user has PREMIUM tier) */
-  premium_tier_content?: PremiumTierContent;
+  premium_tier_content?: PremiumTierContent
   /** Ordered list of immediate action steps */
-  next_steps: string[];
+  next_steps: string[]
 }
