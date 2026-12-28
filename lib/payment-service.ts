@@ -3,7 +3,7 @@
  * Handles payment processing and tracking
  */
 
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/lib/prisma"
 
 /**
  * Create a payment record in the database
@@ -17,23 +17,25 @@ export async function createPayment(
   userId: string,
   tier: "PROFESSIONAL" | "PREMIUM",
   stripePaymentId: string,
-  stripeSessionId?: string
+  stripeSessionId?: string,
 ) {
   // Get amount based on tier
-  const amount = tier === "PROFESSIONAL" ? 3900 : 12900; // in cents
+  const amount = tier === "PROFESSIONAL" ? 3900 : 5900 // in cents
 
   // Verify user exists before creating payment
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { id: true },
-  });
+  })
 
   if (!user) {
-    console.error(`Payment creation failed: User ${userId} does not exist in database`);
-    throw new Error(`User ${userId} not found in database`);
+    console.error(
+      `Payment creation failed: User ${userId} does not exist in database`,
+    )
+    throw new Error(`User ${userId} not found in database`)
   }
 
-  console.log(`Creating payment for user ${userId}, tier ${tier}`);
+  console.log(`Creating payment for user ${userId}, tier ${tier}`)
 
   return prisma.payment.create({
     data: {
@@ -46,7 +48,7 @@ export async function createPayment(
       status: "PENDING",
       description: `${tier} tier upgrade`,
     },
-  });
+  })
 }
 
 /**
@@ -55,28 +57,48 @@ export async function createPayment(
  * @returns Updated payment object
  */
 export async function confirmPayment(stripePaymentId: string) {
-  console.log(`confirmPayment: Looking up payment with Stripe ID: ${stripePaymentId}`);
-  
+  console.log(
+    `confirmPayment: Looking up payment with Stripe ID: ${stripePaymentId}`,
+  )
+
   // Debug: List all payments in database to see what's there
   const allPayments = await prisma.payment.findMany({
-    select: { id: true, stripePaymentId: true, userId: true, tier: true, status: true, createdAt: true },
+    select: {
+      id: true,
+      stripePaymentId: true,
+      userId: true,
+      tier: true,
+      status: true,
+      createdAt: true,
+    },
     orderBy: { createdAt: "desc" },
     take: 10,
-  });
-  console.log(`confirmPayment: Recent payments in DB:`, JSON.stringify(allPayments, null, 2));
-  
+  })
+  console.log(
+    `confirmPayment: Recent payments in DB:`,
+    JSON.stringify(allPayments, null, 2),
+  )
+
   const payment = await prisma.payment.findUnique({
     where: { stripePaymentId },
-  });
+  })
 
   if (!payment) {
-    console.error(`confirmPayment: ❌ Payment not found for Stripe ID: ${stripePaymentId}`);
-    console.error(`confirmPayment: Payment ID being searched: '${stripePaymentId}'`);
-    console.error(`confirmPayment: Stored payment IDs: ${allPayments.map(p => `'${p.stripePaymentId}'`).join(", ")}`);
-    throw new Error("Payment not found");
+    console.error(
+      `confirmPayment: ❌ Payment not found for Stripe ID: ${stripePaymentId}`,
+    )
+    console.error(
+      `confirmPayment: Payment ID being searched: '${stripePaymentId}'`,
+    )
+    console.error(
+      `confirmPayment: Stored payment IDs: ${allPayments.map((p) => `'${p.stripePaymentId}'`).join(", ")}`,
+    )
+    throw new Error("Payment not found")
   }
 
-  console.log(`confirmPayment: Found payment for user ${payment.userId}, tier ${payment.tier}`);
+  console.log(
+    `confirmPayment: Found payment for user ${payment.userId}, tier ${payment.tier}`,
+  )
 
   // Update payment status
   const updatedPayment = await prisma.payment.update({
@@ -85,20 +107,22 @@ export async function confirmPayment(stripePaymentId: string) {
       status: "SUCCEEDED",
       paidAt: new Date(),
     },
-  });
+  })
 
-  console.log(`confirmPayment: Payment marked as SUCCEEDED`);
+  console.log(`confirmPayment: Payment marked as SUCCEEDED`)
 
   // Upgrade user tier
   const updatedUser = await prisma.user.update({
     where: { id: payment.userId },
     data: { tier: payment.tier as any },
-  });
+  })
 
-  console.log(`confirmPayment: ✅ User ${payment.userId} upgraded to tier ${payment.tier}`);
-  console.log(`confirmPayment: New user tier in DB: ${updatedUser.tier}`);
+  console.log(
+    `confirmPayment: ✅ User ${payment.userId} upgraded to tier ${payment.tier}`,
+  )
+  console.log(`confirmPayment: New user tier in DB: ${updatedUser.tier}`)
 
-  return updatedPayment;
+  return updatedPayment
 }
 
 /**
@@ -112,7 +136,7 @@ export async function failPayment(stripePaymentId: string) {
     data: {
       status: "FAILED",
     },
-  });
+  })
 }
 
 /**
@@ -124,10 +148,10 @@ export async function failPayment(stripePaymentId: string) {
 export async function refundPayment(stripePaymentId: string, reason: string) {
   const payment = await prisma.payment.findUnique({
     where: { stripePaymentId },
-  });
+  })
 
   if (!payment) {
-    throw new Error("Payment not found");
+    throw new Error("Payment not found")
   }
 
   // Update payment as refunded
@@ -138,15 +162,15 @@ export async function refundPayment(stripePaymentId: string, reason: string) {
       refundedAt: new Date(),
       refundReason: reason,
     },
-  });
+  })
 
   // Downgrade user to FREE tier
   await prisma.user.update({
     where: { id: payment.userId },
     data: { tier: "FREE" },
-  });
+  })
 
-  return refundedPayment;
+  return refundedPayment
 }
 
 /**
@@ -160,7 +184,7 @@ export async function getPaymentHistory(userId: string, limit: number = 10) {
     where: { userId },
     orderBy: { createdAt: "desc" },
     take: limit,
-  });
+  })
 }
 
 /**
@@ -171,7 +195,7 @@ export async function getPaymentHistory(userId: string, limit: number = 10) {
 export async function getPaymentByStripeId(stripePaymentId: string) {
   return prisma.payment.findUnique({
     where: { stripePaymentId },
-  });
+  })
 }
 
 /**
@@ -182,10 +206,10 @@ export async function getPaymentByStripeId(stripePaymentId: string) {
  */
 export async function hasValidPayment(
   userId: string,
-  tier: "FREE" | "PROFESSIONAL" | "PREMIUM"
+  tier: "FREE" | "PROFESSIONAL" | "PREMIUM",
 ): Promise<boolean> {
-  const tierHierarchy = { FREE: 0, PROFESSIONAL: 1, PREMIUM: 2 };
-  const requiredLevel = tierHierarchy[tier];
+  const tierHierarchy = { FREE: 0, PROFESSIONAL: 1, PREMIUM: 2 }
+  const requiredLevel = tierHierarchy[tier]
 
   const payment = await prisma.payment.findFirst({
     where: {
@@ -193,10 +217,11 @@ export async function hasValidPayment(
       status: "SUCCEEDED",
     },
     orderBy: { paidAt: "desc" },
-  });
+  })
 
-  if (!payment) return false;
+  if (!payment) return false
 
-  const paidTierLevel = tierHierarchy[payment.tier as keyof typeof tierHierarchy];
-  return paidTierLevel >= requiredLevel;
+  const paidTierLevel =
+    tierHierarchy[payment.tier as keyof typeof tierHierarchy]
+  return paidTierLevel >= requiredLevel
 }

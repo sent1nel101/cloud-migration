@@ -29,7 +29,7 @@ export default function PricingSection() {
       return
     }
 
-    const amount = tier === "PROFESSIONAL" ? 3900 : 12900
+    const amount = tier === "PROFESSIONAL" ? 3900 : 5900
     router.push(`/checkout?tier=${tier}`)
   }
 

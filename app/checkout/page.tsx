@@ -149,7 +149,7 @@ function CheckoutContent() {
 
   const tier =
     (searchParams.get("tier") as "PROFESSIONAL" | "PREMIUM") || "PROFESSIONAL"
-  const amount = tier === "PROFESSIONAL" ? 3900 : 12900 // in cents
+  const amount = tier === "PROFESSIONAL" ? 3900 : 5900 // in cents
 
   useEffect(() => {
     if (status === "unauthenticated") {
