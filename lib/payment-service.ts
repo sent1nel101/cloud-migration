@@ -4,6 +4,7 @@
  */
 
 import { prisma } from "@/lib/prisma"
+import { PAID_TIER_PRICES } from "@/lib/tier-constants"
 
 /**
  * Create a payment record in the database
@@ -20,7 +21,7 @@ export async function createPayment(
   stripeSessionId?: string,
 ) {
   // Get amount based on tier
-  const amount = tier === "PROFESSIONAL" ? 3900 : 5900 // in cents
+  const amount = PAID_TIER_PRICES[tier]
 
   // Verify user exists before creating payment
   const user = await prisma.user.findUnique({
@@ -56,73 +57,51 @@ export async function createPayment(
  * @param stripePaymentId - Stripe payment ID
  * @returns Updated payment object
  */
-export async function confirmPayment(stripePaymentId: string) {
-  console.log(
-    `confirmPayment: Looking up payment with Stripe ID: ${stripePaymentId}`,
-  )
+export async function confirmPayment(
+  stripePaymentId: string,
+  receivedAmount: number,
+  currency: string,
+) {
+  return prisma.$transaction(async (tx) => {
+    const payment = await tx.payment.findUnique({
+      where: { stripePaymentId },
+    })
+    if (!payment) throw new Error("Payment not found")
+    if (payment.amount !== receivedAmount || payment.currency !== currency) {
+      throw new Error("Payment amount or currency mismatch")
+    }
+    if (payment.status === "SUCCEEDED" || payment.status === "REFUNDED") {
+      return payment
+    }
 
-  // Debug: List all payments in database to see what's there
-  const allPayments = await prisma.payment.findMany({
-    select: {
-      id: true,
-      stripePaymentId: true,
-      userId: true,
-      tier: true,
-      status: true,
-      createdAt: true,
-    },
-    orderBy: { createdAt: "desc" },
-    take: 10,
+    if (payment.tier !== "PROFESSIONAL" && payment.tier !== "PREMIUM") {
+      throw new Error("Invalid payment tier")
+    }
+
+    const result = await tx.payment.updateMany({
+      where: {
+        stripePaymentId,
+        status: { in: ["PENDING", "FAILED"] },
+      },
+      data: { status: "SUCCEEDED", paidAt: new Date() },
+    })
+
+    if (result.count === 1) {
+      const lowerTiers: ("FREE" | "PROFESSIONAL")[] =
+        payment.tier === "PREMIUM" ? ["FREE", "PROFESSIONAL"] : ["FREE"]
+
+      await tx.user.updateMany({
+        where: { id: payment.userId, tier: { in: lowerTiers } },
+        data: { tier: payment.tier },
+      })
+    }
+
+    const updatedPayment = await tx.payment.findUnique({
+      where: { stripePaymentId },
+    })
+    if (!updatedPayment) throw new Error("Payment not found")
+    return updatedPayment
   })
-  console.log(
-    `confirmPayment: Recent payments in DB:`,
-    JSON.stringify(allPayments, null, 2),
-  )
-
-  const payment = await prisma.payment.findUnique({
-    where: { stripePaymentId },
-  })
-
-  if (!payment) {
-    console.error(
-      `confirmPayment: ❌ Payment not found for Stripe ID: ${stripePaymentId}`,
-    )
-    console.error(
-      `confirmPayment: Payment ID being searched: '${stripePaymentId}'`,
-    )
-    console.error(
-      `confirmPayment: Stored payment IDs: ${allPayments.map((p) => `'${p.stripePaymentId}'`).join(", ")}`,
-    )
-    throw new Error("Payment not found")
-  }
-
-  console.log(
-    `confirmPayment: Found payment for user ${payment.userId}, tier ${payment.tier}`,
-  )
-
-  // Update payment status
-  const updatedPayment = await prisma.payment.update({
-    where: { stripePaymentId },
-    data: {
-      status: "SUCCEEDED",
-      paidAt: new Date(),
-    },
-  })
-
-  console.log(`confirmPayment: Payment marked as SUCCEEDED`)
-
-  // Upgrade user tier
-  const updatedUser = await prisma.user.update({
-    where: { id: payment.userId },
-    data: { tier: payment.tier as any },
-  })
-
-  console.log(
-    `confirmPayment: ✅ User ${payment.userId} upgraded to tier ${payment.tier}`,
-  )
-  console.log(`confirmPayment: New user tier in DB: ${updatedUser.tier}`)
-
-  return updatedPayment
 }
 
 /**
@@ -131,8 +110,8 @@ export async function confirmPayment(stripePaymentId: string) {
  * @returns Updated payment object
  */
 export async function failPayment(stripePaymentId: string) {
-  return prisma.payment.update({
-    where: { stripePaymentId },
+  return prisma.payment.updateMany({
+    where: { stripePaymentId, status: "PENDING" },
     data: {
       status: "FAILED",
     },
