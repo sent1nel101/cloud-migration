@@ -22,13 +22,13 @@ export async function POST(req: NextRequest) {
     event = stripe.webhooks.constructEvent(
       body,
       signature,
-      process.env.STRIPE_WEBHOOK_SECRET!
+      process.env.STRIPE_WEBHOOK_SECRET!,
     )
   } catch (error) {
     console.error("Webhook signature verification failed:", error)
     return NextResponse.json(
       { error: "Webhook signature verification failed" },
-      { status: 400 }
+      { status: 400 },
     )
   }
 
@@ -48,11 +48,21 @@ export async function POST(req: NextRequest) {
 
         try {
           // Confirm payment in database and upgrade user tier
-          const result = await confirmPayment(stripePaymentId)
-          console.log(`✅ Payment ${stripePaymentId} confirmed, user upgraded to tier:`, result)
+          const result = await confirmPayment(
+            stripePaymentId,
+            paymentIntent.amount_received,
+            paymentIntent.currency,
+          )
+          console.log(
+            `✅ Payment ${stripePaymentId} confirmed, user upgraded to tier:`,
+            result,
+          )
           console.log("User ID that was upgraded:", result.userId)
         } catch (error) {
-          console.error(`❌ Failed to confirm payment ${stripePaymentId}:`, error)
+          console.error(
+            `❌ Failed to confirm payment ${stripePaymentId}:`,
+            error,
+          )
           throw error
         }
         break
@@ -77,7 +87,7 @@ export async function POST(req: NextRequest) {
     console.error("Webhook processing error:", error)
     return NextResponse.json(
       { error: "Webhook processing failed" },
-      { status: 500 }
+      { status: 500 },
     )
   }
 }

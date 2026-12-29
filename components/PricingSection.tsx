@@ -10,9 +10,15 @@
 
 import { useSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
+import {
+  shouldDisableTierButton,
+  getTierButtonText,
+  canUpgradeToTier,
+} from "@/lib/tier-constants"
 
 export default function PricingSection() {
   const { data: session } = useSession()
+  const userTier = session?.user?.tier
   const router = useRouter()
 
   const handleUpgrade = (tier: "PROFESSIONAL" | "PREMIUM") => {
@@ -23,9 +29,9 @@ export default function PricingSection() {
 
     const userTier = (session.user as any)?.tier || "FREE"
 
-    // Prevent re-purchasing same tier
-    if (userTier === tier) {
-      alert("You already have this plan!")
+    // Prevent same-tier purchases and downgrades
+    if (!canUpgradeToTier(userTier, tier)) {
+      alert("You cannot upgrade to this plan.")
       return
     }
 
@@ -153,18 +159,14 @@ export default function PricingSection() {
                 className="pricing-button"
                 style={{
                   backgroundColor: "var(--primary-color)",
-                  ...(session && (session.user as any)?.tier === "PROFESSIONAL"
+                  ...(shouldDisableTierButton(userTier, "PROFESSIONAL")
                     ? { opacity: 0.6, cursor: "not-allowed" }
                     : {}),
                 }}
                 onClick={() => handleUpgrade("PROFESSIONAL")}
-                disabled={
-                  !!(session && (session.user as any)?.tier === "PROFESSIONAL")
-                }
+                disabled={shouldDisableTierButton(userTier, "PROFESSIONAL")}
               >
-                {session && (session.user as any)?.tier === "PROFESSIONAL"
-                  ? "Current Plan"
-                  : "Upgrade to Professional"}
+                {getTierButtonText(userTier, "PROFESSIONAL")}
               </button>
             </div>
           </div>
@@ -218,18 +220,14 @@ export default function PricingSection() {
                 className="pricing-button"
                 style={{
                   backgroundColor: "#a855f7",
-                  ...(session && (session.user as any)?.tier === "PREMIUM"
+                  ...(shouldDisableTierButton(userTier, "PREMIUM")
                     ? { opacity: 0.6, cursor: "not-allowed" }
                     : {}),
                 }}
                 onClick={() => handleUpgrade("PREMIUM")}
-                disabled={
-                  !!(session && (session.user as any)?.tier === "PREMIUM")
-                }
+                disabled={shouldDisableTierButton(userTier, "PREMIUM")}
               >
-                {session && (session.user as any)?.tier === "PREMIUM"
-                  ? "Current Plan"
-                  : "Get Premium"}
+                {getTierButtonText(userTier, "PREMIUM")}
               </button>
             </div>
           </div>
