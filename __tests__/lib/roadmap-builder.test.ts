@@ -70,8 +70,9 @@ describe("parseAIContent", () => {
 
   it("trims extra milestones to PHASE_COUNT", () => {
     const extra = [...aiContent.milestones, aiContent.milestones[0]]
-    expect(parseAIContent({ ...aiContent, milestones: extra }).milestones)
-      .toHaveLength(PHASE_COUNT)
+    expect(
+      parseAIContent({ ...aiContent, milestones: extra }).milestones,
+    ).toHaveLength(PHASE_COUNT)
   })
 
   it("returns empty object for non-objects", () => {
@@ -82,7 +83,13 @@ describe("parseAIContent", () => {
 
 describe("buildRoadmap", () => {
   it("stitches AI content into code-built structure", () => {
-    const roadmap = buildRoadmap(input, "Cloud Engineer", aiContent, "FREE", now)
+    const roadmap = buildRoadmap(
+      input,
+      "Cloud Engineer",
+      aiContent,
+      "FREE",
+      now,
+    )
 
     expect(roadmap.title).toContain("IT Support")
     expect(roadmap.title).toContain("Cloud Engineer")
@@ -96,10 +103,125 @@ describe("buildRoadmap", () => {
     expect(roadmap.next_steps.length).toBeGreaterThan(0)
   })
 
+  it("avoids expert claims for a recent graduate", () => {
+    const roadmap = buildRoadmap(
+      {
+        currentRole: "Recent graduate",
+        yearsExperience: 0,
+        skills: ["JavaScript"],
+        goals: "Become a software developer",
+      },
+      "Software Developer",
+      {},
+      "PREMIUM",
+      now,
+    )
+
+    const headline = roadmap.premium_tier_content?.linkedin_optimization[0]
+    expect(headline).toBeDefined()
+    expect(headline).toContain("Aspiring Software Developer")
+    expect(headline).toContain("JavaScript")
+    expect(headline).not.toMatch(/expert/i)
+  })
+
+  it("correctly detects experience for transitioning professionals", () => {
+    const roadmap = buildRoadmap(
+      {
+        currentRole: "Systems Analyst",
+        yearsExperience: 8,
+        skills: ["JavaScript", "Python", "SQL"],
+        goals: "Become a software developer",
+      },
+      "Software Developer",
+      {},
+      "PREMIUM",
+      now,
+    )
+
+    const headline = roadmap.premium_tier_content?.linkedin_optimization[0]
+    expect(headline).toBeDefined()
+    expect(headline).toContain(
+      "Systems Analyst | Transitioning to Software Developer",
+    )
+    expect(headline).toContain("JavaScript, Python, SQL")
+    expect(headline).not.toMatch(/aspiring/i)
+    expect(headline).not.toMatch(/expert/i)
+  })
+
+  it("does not claim leadership experience incorrectly", () => {
+    const roadmap = buildRoadmap(
+      {
+        currentRole: "Systems Analyst",
+        yearsExperience: 8,
+        skills: ["JavaScript", "Python", "SQL"],
+        goals: "Become a software developer",
+      },
+      "Software Developer",
+      {},
+      "PREMIUM",
+      now,
+    )
+    const template = roadmap.premium_tier_content?.resumes.find(
+      (resume) => resume.type === "Large Organization-Focused",
+    )
+    expect(template?.content).toBeDefined()
+    expect(template?.content).not.toMatch(/as leadership experience/i)
+  })
+
+  it("correctly handles no skills", () => {
+    const roadmap = buildRoadmap(
+      {
+        currentRole: "Recent Graduate",
+        yearsExperience: 0,
+        skills: [],
+        goals: "Become a software developer",
+      },
+      "Software Developer",
+      {},
+      "PREMIUM",
+      now,
+    )
+
+    const headline = roadmap.premium_tier_content?.linkedin_optimization[0]
+    expect(headline).toBeDefined()
+    expect(headline).toMatch(/Aspiring Software Developer"$/i)
+    expect(headline).toContain("")
+    expect(headline).not.toMatch(/expert/i)
+  })
+
   it("adds a personalized skills task to phase 1", () => {
-    const roadmap = buildRoadmap(input, "Cloud Engineer", aiContent, "FREE", now)
-    expect(roadmap.milestones[0].tasks[0]).toContain("Networking, Windows Server")
+    const roadmap = buildRoadmap(
+      input,
+      "Cloud Engineer",
+      aiContent,
+      "FREE",
+      now,
+    )
+    expect(roadmap.milestones[0].tasks[0]).toContain(
+      "Networking, Windows Server",
+    )
     expect(roadmap.milestones[0].tasks).toHaveLength(3)
+  })
+
+  it("salary guidance does not contain above entry-level for zero-year user", () => {
+    const roadmap = buildRoadmap(
+      {
+        currentRole: "Recent graduate",
+        yearsExperience: 0,
+        skills: ["JavaScript"],
+        goals: "Become a software developer",
+      },
+      "Software Developer",
+      {},
+      "PREMIUM",
+      now,
+    )
+    const careerInsights =
+      roadmap.premium_tier_content?.career_coaching_insights.find((insight) =>
+        insight.includes("Salary:"),
+      )
+    expect(careerInsights).toBeDefined()
+    expect(careerInsights).not.toMatch(/above entry-level/i)
   })
 
   it("falls back to template when AI content is empty", () => {
@@ -111,12 +233,26 @@ describe("buildRoadmap", () => {
 
   it("includes tier content only for eligible tiers", () => {
     const free = buildRoadmap(input, "Cloud Engineer", aiContent, "FREE", now)
-    const pro = buildRoadmap(input, "Cloud Engineer", aiContent, "PROFESSIONAL", now)
-    const premium = buildRoadmap(input, "Cloud Engineer", aiContent, "PREMIUM", now)
+    const pro = buildRoadmap(
+      input,
+      "Cloud Engineer",
+      aiContent,
+      "PROFESSIONAL",
+      now,
+    )
+    const premium = buildRoadmap(
+      input,
+      "Cloud Engineer",
+      aiContent,
+      "PREMIUM",
+      now,
+    )
 
     expect(free.professional_tier_content).toBeUndefined()
     expect(free.premium_tier_content).toBeUndefined()
-    expect(pro.professional_tier_content?.resume_suggestions.length).toBeGreaterThan(0)
+    expect(
+      pro.professional_tier_content?.resume_suggestions.length,
+    ).toBeGreaterThan(0)
     expect(pro.premium_tier_content).toBeUndefined()
     expect(premium.professional_tier_content).toBeDefined()
     expect(premium.premium_tier_content?.resumes).toHaveLength(4)
