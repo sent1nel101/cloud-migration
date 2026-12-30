@@ -108,7 +108,8 @@ export const ROADMAP_CONTENT_TOOL: Anthropic.Tool = {
       },
       skill_gaps: {
         ...stringArray,
-        description: "5 specific skills, tools, or credentials to gain, max 8 words each.",
+        description:
+          "5 specific skills, tools, or credentials to gain, max 8 words each.",
       },
       recommended_roles: {
         type: "array",
@@ -135,7 +136,8 @@ export const ROADMAP_CONTENT_TOOL: Anthropic.Tool = {
         properties: {
           essential: {
             ...stringArray,
-            description: "4 real courses or training programs (online, college, apprenticeship, or employer-based) with provider.",
+            description:
+              "4 real courses or training programs (online, college, apprenticeship, or employer-based) with provider.",
           },
           advanced: {
             ...stringArray,
@@ -146,7 +148,8 @@ export const ROADMAP_CONTENT_TOOL: Anthropic.Tool = {
       },
       certifications: {
         type: "array",
-        description: "3 real certifications, licenses, or credentials used in this field (e.g. professional designations, state licenses, trade certificates).",
+        description:
+          "3 real certifications, licenses, or credentials used in this field (e.g. professional designations, state licenses, trade certificates).",
         items: {
           type: "object",
           properties: {
@@ -164,7 +167,8 @@ export const ROADMAP_CONTENT_TOOL: Anthropic.Tool = {
       },
       communities: {
         ...stringArray,
-        description: "4 real professional associations, communities, or groups by name.",
+        description:
+          "4 real professional associations, communities, or groups by name.",
       },
     },
     required: SECTIONS,
@@ -222,6 +226,7 @@ export function isCompleteAIContent(
 interface BuildContext {
   currentRole: string
   targetRole: string
+  providedSkills: string
   skills: string
   primarySkill: string
   years: number
@@ -230,9 +235,8 @@ interface BuildContext {
 }
 
 function createContext(input: CareerInput, targetRole: string): BuildContext {
-  const skills = input.skills?.length
-    ? input.skills.join(", ")
-    : "your existing skills"
+  const providedSkills = input.skills?.join(", ") || ""
+  const skills = providedSkills || "your existing skills"
   const baseMonths = 24
   const experienceFactor = Math.max(0, (10 - input.yearsExperience) * 3)
 
@@ -240,6 +244,7 @@ function createContext(input: CareerInput, targetRole: string): BuildContext {
     currentRole: input.currentRole,
     targetRole,
     skills,
+    providedSkills,
     primarySkill: skills.split(",")[0].trim(),
     years: input.yearsExperience,
     goals: input.goals || `move into ${targetRole}`,
@@ -457,7 +462,8 @@ function buildProfessionalContent(ctx: BuildContext) {
 }
 
 function buildPremiumContent(ctx: BuildContext) {
-  const { currentRole, targetRole, skills, years } = ctx
+  const { currentRole, targetRole, providedSkills, skills, years } = ctx
+  const skillsSuffix = providedSkills ? ` | ${providedSkills}` : ""
   return {
     resumes: [
       {
@@ -480,12 +486,14 @@ function buildPremiumContent(ctx: BuildContext) {
       {
         type: "Large Organization-Focused",
         description:
-          "Emphasizes leadership and structured process improvement for large employers",
-        content: `• Position ${years} years in ${currentRole} as leadership experience\n• Highlight: cross-functional collaboration, budget management, team leadership\n• Demonstrate: stakeholder communication, process improvement, change management\n• Use professional language: "Optimized workflows", "Managed initiatives", "Drove adoption"\n• Show how you led change in ${currentRole}\n• Appeal to large employers seeking ${targetRole} leaders with management credibility`,
+          "Emphasizes collaboration, structured processes, and measurable contributions",
+        content: `• Highlight relevant experience from work, education, projects, or volunteering\n• If applicable, highlight budget management or team leadership\n• Demonstrate: stakeholder communication, process improvement, change management\n• Use professional language: "Optimized workflows", "Managed initiatives", "Drove adoption"\n• Show how you contributed to improvements in a previous role, project, or activity.\n• Demonstrate your ability to contribute effectively within a large organization`,
       },
     ],
     linkedin_optimization: [
-      `• Headline: "${currentRole} Expert Transitioning to ${targetRole}" (expert integrating new skills)`,
+      years === 0
+        ? `• Headline: "${currentRole} | Aspiring ${targetRole}${skillsSuffix}"`
+        : `• Headline: "${currentRole} | Transitioning to ${targetRole}${skillsSuffix}" `,
       `• About: Explain why ${targetRole} is natural next step from ${currentRole}, your unique perspective`,
       `• Experience: Reframe ${currentRole} achievements through ${targetRole} lens`,
       `• Skills: Prioritize both ${currentRole} AND ${targetRole} to show integrated expertise`,
@@ -493,7 +501,7 @@ function buildPremiumContent(ctx: BuildContext) {
     ],
     career_coaching_insights: [
       `• Timing: You're ready after ${years} years in ${currentRole} - you have credibility AND differentiation`,
-      `• Salary: Use your ${currentRole} experience to negotiate above entry-level ${targetRole} pay`,
+      `• Salary: Research compensation ranges for ${targetRole} in your target job market. Build your negotiation strategy around relevant skills, qualifications, and demonstrated achievements. Aim for compensation that reflects the value you can bring, not simply your years of experience.`,
       `• Job search: Target employers in your current ${currentRole} industry that hire for ${targetRole}`,
       `• Interviews: Lead with ${currentRole} achievements, pivot to ${targetRole} passion, emphasize fresh perspective`,
       `• Networking: Connect ${currentRole} peers with ${targetRole} professionals - become the bridge`,

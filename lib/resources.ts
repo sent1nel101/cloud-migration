@@ -1,6 +1,6 @@
 /**
  * Resource Database
- * 
+ *
  * Maps career roles to learning resources:
  * - Curated links for a small set of tech roles (ROLE_RESOURCES)
  * - Search-based links for every other career (buildSearchResources)
@@ -259,8 +259,8 @@ export const ROLE_RESOURCES: Record<string, RoleResources> = {
         url: "https://devopsengineers.com",
       },
       {
-        name: "Linux Academy Community",
-        url: "https://www.linuxacademy.com/community",
+        name: "CNCF Platform Engineering Community",
+        url: "https://contribute.cncf.io/community/tcgs/platform-engineering/",
       },
       {
         name: "HashiCorp Community Forum",
@@ -388,19 +388,19 @@ export function buildSearchResources(
     certifications,
     communities: [
       {
-        name: `${role} discussions on Reddit`,
+        name: `Search for ${role} discussions on Reddit`,
         url: `https://www.reddit.com/search/?q=${q(role)}`,
       },
       {
-        name: `${role} groups on LinkedIn`,
+        name: `Search for ${role} groups on LinkedIn`,
         url: `https://www.linkedin.com/search/results/groups/?keywords=${q(role)}`,
       },
       {
-        name: `${role} meetups`,
+        name: `Search for ${role} meetups`,
         url: `https://www.meetup.com/find/?keywords=${q(role)}`,
       },
       {
-        name: `${role} professional associations`,
+        name: `Search for ${role} professional associations`,
         url: `https://www.google.com/search?q=${q(`${role} professional association`)}`,
       },
     ],

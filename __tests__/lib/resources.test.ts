@@ -17,6 +17,23 @@ describe("getResourcesForRole", () => {
     )
   })
 
+  it("checks for appropriate community content for curated roles", () => {
+    expect(
+      getResourcesForRole("Senior DevOps Engineer").communities,
+    ).toContainEqual(
+      expect.objectContaining({
+        name: "CNCF Platform Engineering Community",
+        url: `https://contribute.cncf.io/community/tcgs/platform-engineering/`,
+      }),
+    )
+  })
+
+  it("returns curated resources when the role contains a curated key", () => {
+    expect(getResourcesForRole("Senior DevOps Engineer")).toBe(
+      ROLE_RESOURCES["devops engineer"],
+    )
+  })
+
   it("returns curated resources when the role contains a curated key", () => {
     expect(getResourcesForRole("Senior DevOps Engineer")).toBe(
       ROLE_RESOURCES["devops engineer"],
@@ -24,7 +41,12 @@ describe("getResourcesForRole", () => {
   })
 
   it("does not map unrelated careers to cloud resources", () => {
-    for (const role of ["Registered Nurse", "Electrician", "Architect", "Engineer"]) {
+    for (const role of [
+      "Registered Nurse",
+      "Electrician",
+      "Architect",
+      "Engineer",
+    ]) {
       const resources = getResourcesForRole(role)
       const allUrls = [
         ...resources.courses,
@@ -50,8 +72,20 @@ describe("buildSearchResources", () => {
     expect(resources.communities.length).toBeGreaterThan(0)
     for (const link of [...resources.courses, ...resources.communities]) {
       expect(link.url).toMatch(/^https:\/\//)
-      expect(link.url).toContain(encodeURIComponent("HVAC Technician & Installer"))
+      expect(link.url).toContain(
+        encodeURIComponent("HVAC Technician & Installer"),
+      )
     }
+  })
+
+  it("labels all fallback community links as searches", () => {
+    const resources = buildSearchResources(
+      "Research & Development Coordinator",
+    )
+    expect(resources.communities.length).toBeGreaterThan(0)
+    resources.communities.forEach((link) => {
+      expect(link.name).toMatch(/^Search for /i)
+    })
   })
 
   it("falls back to certification finder links when no names are given", () => {
@@ -79,7 +113,13 @@ describe("buildRoadmap paid-tier resources", () => {
           tasks: ["t"],
         })),
         certifications: [
-          { cert: "NCLEX-RN", roi: 90, cost: 200, salary_impact: "+$20K", time_months: 3 },
+          {
+            cert: "NCLEX-RN",
+            roi: 90,
+            cost: 200,
+            salary_impact: "+$20K",
+            time_months: 3,
+          },
         ],
       },
       "PROFESSIONAL",
