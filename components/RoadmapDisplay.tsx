@@ -471,7 +471,7 @@ export default function RoadmapDisplay({ roadmap }: RoadmapDisplayProps) {
                     color: "#d4af37",
                   }}
                 >
-                  ⭐ Premium Tier Content (Exclusive Career Coaching)
+                  ⭐ Premium Tier Content (Career Guidance)
                 </h3>
 
                 <div style={{ marginBottom: "1.5rem" }}>
@@ -666,7 +666,7 @@ export default function RoadmapDisplay({ roadmap }: RoadmapDisplayProps) {
                         color: "#d4af37",
                       }}
                     >
-                      1-on-1 Career Coaching Insights
+                      Career Transition Guidance
                     </h3>
                   </div>
                   <p
@@ -677,7 +677,7 @@ export default function RoadmapDisplay({ roadmap }: RoadmapDisplayProps) {
                       fontStyle: "italic",
                     }}
                   >
-                    Expert advice tailored to your unique career transition
+                    Suggestions based on your starting point and target role
                   </p>
                   <ul style={{ listStyle: "none", paddingLeft: 0, margin: 0 }}>
                     {(
