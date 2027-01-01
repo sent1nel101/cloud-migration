@@ -73,7 +73,7 @@ export default function RoadmapDisplay({ roadmap }: RoadmapDisplayProps) {
 
           <button
             onClick={handlePrint}
-            className="btn btn-secondary"
+            className="btn btn-secondary no-print"
             style={{ marginTop: "1rem" }}
           >
             Print Roadmap

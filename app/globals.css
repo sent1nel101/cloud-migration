@@ -1,5 +1,5 @@
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 :root {
   /* Primary: Teal (modern, trustworthy, tech-forward) */
@@ -10,15 +10,15 @@
   --success-color: #10b981;
   --warning-color: #f59e0b;
   --error-color: #ef4444;
-  
+
   --bg-primary: #ffffff;
   --bg-secondary: #f8fafc;
   --bg-tertiary: #f1f5f9;
-  
+
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-tertiary: #94a3b8;
-  
+
   --border-color: #e2e8f0;
   --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.1);
@@ -33,15 +33,15 @@
   --success-color: #10b981;
   --warning-color: #f59e0b;
   --error-color: #ef4444;
-  
+
   --bg-primary: #0f172a;
   --bg-secondary: #1e293b;
   --bg-tertiary: #334155;
-  
+
   --text-primary: #f1f5f9;
   --text-secondary: #cbd5e1;
   --text-tertiary: #94a3b8;
-  
+
   --border-color: #475569;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
@@ -76,12 +76,14 @@ html {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   line-height: 1.6;
   letter-spacing: -0.3px;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 a {
@@ -101,7 +103,9 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   font-family: inherit;
   font-size: inherit;
 }
@@ -143,13 +147,13 @@ textarea:focus-visible {
 
 /* Responsive Padding */
 .px-4 {
-   padding-left: 0.75rem;
-   padding-right: 0.75rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
 }
 
 .px-6 {
-   padding-left: 0.75rem;
-   padding-right: 0.75rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
 }
 
 @media (min-width: 640px) {
@@ -157,7 +161,7 @@ textarea:focus-visible {
     padding-left: 1rem;
     padding-right: 1rem;
   }
-  
+
   .sm\:px-6 {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
@@ -193,7 +197,11 @@ textarea:focus-visible {
 .header-logo {
   font-size: 1.5rem;
   font-weight: 700;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -288,13 +296,17 @@ textarea:focus-visible {
 }
 
 .header-nav a::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -2px;
   left: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
   transition: width 0.3s ease;
 }
 
@@ -302,7 +314,7 @@ textarea:focus-visible {
   .header-nav a {
     font-size: 0.9rem;
   }
-  
+
   .header-nav a::after {
     display: none;
   }
@@ -336,7 +348,7 @@ textarea:focus-visible {
 }
 
 .nav-auth-link::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -2px;
   left: 0;
@@ -356,7 +368,11 @@ textarea:focus-visible {
 
 .nav-auth-signup,
 .nav-dashboard-link {
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
   color: white !important;
   border-radius: 8px;
   padding: 0.6rem 1.2rem !important;
@@ -372,7 +388,7 @@ textarea:focus-visible {
 
 .nav-auth-signup::before,
 .nav-dashboard-link::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
@@ -381,7 +397,9 @@ textarea:focus-visible {
   background: rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
+  transition:
+    width 0.6s,
+    height 0.6s;
 }
 
 .nav-auth-signup:hover,
@@ -432,7 +450,11 @@ textarea:focus-visible {
 
 /* Hero Section */
 .hero {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 100%
+  );
   color: white;
   padding: 4rem 1.5rem;
   text-align: center;
@@ -559,7 +581,9 @@ textarea:focus-visible {
   font-size: 1rem;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 @media (min-width: 640px) {
@@ -648,7 +672,11 @@ textarea:focus-visible {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 100%
+  );
   color: white;
   width: 100%;
   padding: 1rem;
@@ -839,7 +867,11 @@ textarea:focus-visible {
   font-size: 1.2rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -897,13 +929,17 @@ textarea:focus-visible {
 }
 
 .footer-section a::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -2px;
   left: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
   transition: width 0.3s ease;
 }
 
@@ -1037,27 +1073,27 @@ textarea:focus-visible {
 
 /* Roadmap Display */
 .roadmap-container {
-   padding: 2rem 0.5rem;
-   background-color: var(--bg-primary);
+  padding: 2rem 0.5rem;
+  background-color: var(--bg-primary);
 }
 
 @media (min-width: 640px) {
-   .roadmap-container {
-      padding: 4rem 1.5rem;
-   }
+  .roadmap-container {
+    padding: 4rem 1.5rem;
+  }
 }
 
 .roadmap-card {
-   background-color: var(--bg-primary);
-   border-radius: 0.5rem;
-   box-shadow: var(--shadow-lg);
-   padding: 1rem;
+  background-color: var(--bg-primary);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-lg);
+  padding: 1rem;
 }
 
 @media (min-width: 640px) {
-   .roadmap-card {
-      padding: 2rem;
-   }
+  .roadmap-card {
+    padding: 2rem;
+  }
 }
 
 .roadmap-header {
@@ -1085,22 +1121,22 @@ textarea:focus-visible {
 }
 
 .timeline-grid {
-   display: grid;
-   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-   gap: 1rem;
-   background-color: #dbeafe;
-   border: 1px solid #bfdbfe;
-   border-radius: 0.5rem;
-   padding: 0.75rem;
-   margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  background-color: #dbeafe;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin-bottom: 2rem;
 }
 
 @media (min-width: 640px) {
-   .timeline-grid {
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 2rem;
-      padding: 1.5rem;
-   }
+  .timeline-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+    padding: 1.5rem;
+  }
 }
 
 [data-theme="dark"] .timeline-grid {
@@ -1367,7 +1403,11 @@ textarea:focus-visible {
 
 .pricing-header-section {
   padding: 1.5rem;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 100%
+  );
   color: white;
 }
 
@@ -1450,17 +1490,17 @@ textarea:focus-visible {
 
 /* ==================== PAGE CONTAINER ==================== */
 .page-container {
-   max-width: 1000px;
-   margin: 0 auto;
-   padding: 3rem 0.75rem;
-   background-color: var(--bg-primary);
-   color: var(--text-primary);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 0.75rem;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 @media (min-width: 640px) {
-   .page-container {
-      padding: 3rem 1.5rem;
-   }
+  .page-container {
+    padding: 3rem 1.5rem;
+  }
 }
 
 .page-container h1 {
@@ -1846,7 +1886,11 @@ textarea:focus-visible {
 .pricing-cta {
   text-align: center;
   padding: 3rem;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 100%
+  );
   color: white;
   border-radius: 0.5rem;
   margin-top: 3rem;
@@ -1925,7 +1969,11 @@ textarea:focus-visible {
 
 /* ==================== ABOUT PAGE ==================== */
 .about-intro {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 100%
+  );
   color: white;
   padding: 3rem;
   border-radius: 0.5rem;
@@ -2088,7 +2136,11 @@ textarea:focus-visible {
 }
 
 .blog-featured {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 100%
+  );
   color: white;
   padding: 3rem;
   border-radius: 0.5rem;
@@ -2300,7 +2352,11 @@ textarea:focus-visible {
 }
 
 .blog-newsletter {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 100%
+  );
   color: white;
   padding: 3rem;
   border-radius: 0.5rem;
@@ -2448,7 +2504,9 @@ textarea:focus-visible {
 .modal-content {
   background-color: var(--bg-primary);
   border-radius: 0.5rem;
-  box-shadow: var(--shadow-lg), 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    var(--shadow-lg),
+    0 20px 25px -5px rgba(0, 0, 0, 0.3);
   max-width: 500px;
   width: 100%;
   max-height: 90vh;
@@ -2484,7 +2542,9 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   border-radius: 0.25rem;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .modal-close:hover {
@@ -2530,7 +2590,7 @@ textarea:focus-visible {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 .secondary-button:hover {
@@ -2588,7 +2648,7 @@ textarea:focus-visible {
   transition: all 0.2s ease;
   cursor: pointer;
   border: none;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 1rem;
 }
 
@@ -2879,7 +2939,7 @@ textarea:focus-visible {
 }
 
 .checkout-info li:before {
-  content: '';
+  content: "";
   margin-right: 0.75rem;
 }
 
@@ -3183,7 +3243,7 @@ textarea:focus-visible {
 }
 
 .auth-info li:before {
-  content: '';
+  content: "";
   margin-right: 0.75rem;
 }
 
@@ -3529,7 +3589,8 @@ textarea:focus-visible {
 
 /* Pulse animation for attention */
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -3539,7 +3600,8 @@ textarea:focus-visible {
 
 /* Glow animation for focus states */
 @keyframes glow {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 0 5px rgba(6, 182, 212, 0.3);
   }
   50% {
@@ -3600,7 +3662,7 @@ textarea:focus {
   * {
     animation: none !important;
   }
-  
+
   button,
   a,
   input,
@@ -3678,22 +3740,24 @@ textarea:focus {
 /* Print Styles */
 @media print {
   .roadmap-detail-nav,
+  .pricing-section,
+  .no-print,
   .header,
   .footer {
     display: none !important;
   }
-  
+
   .roadmap-detail-page {
     padding: 0;
     margin: 0;
     min-height: auto;
   }
-  
+
   .roadmap-detail-container {
     max-width: 100%;
     margin: 0;
   }
-  
+
   body {
     background-color: white;
     color: black;
