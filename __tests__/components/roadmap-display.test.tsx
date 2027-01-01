@@ -4,6 +4,7 @@ import "@testing-library/jest-dom"
 import { render, screen, fireEvent } from "@testing-library/react"
 import RoadmapDisplay from "@/components/RoadmapDisplay"
 import { buildRoadmap } from "@/lib/roadmap-builder"
+import { mock } from "node:test"
 
 const roadmap = buildRoadmap(
   {
@@ -108,3 +109,65 @@ test.each([
     expect(premiumHeading !== null).toBe(hasPremium)
   },
 )
+
+// Test for correct resource links
+test("shows the correct resource links", () => {
+  render(<RoadmapDisplay roadmap={roadmap} />)
+
+  // Check for the presence of the resource link
+  const resourceLink = screen.getByRole("link", {
+    name: /Search for Software Developer discussions on Reddit/i,
+  })
+
+  // expect the link to have the correct href
+  expect(resourceLink).toHaveAttribute(
+    "href",
+    "https://www.reddit.com/search/?q=Software%20Developer",
+  )
+  // expect target to be _blank
+  expect(resourceLink).toHaveAttribute("target", "_blank")
+  // expect rel to be noopener noreferrer
+  expect(resourceLink).toHaveAttribute("rel", "noopener noreferrer")
+})
+
+// Test for correct resource links for curated community resources
+test("shows the correct resource links", () => {
+  const roadmap = buildRoadmap(
+    {
+      currentRole: "Systems Analyst",
+      yearsExperience: 5,
+      skills: ["JavaScript", "SQL"],
+      goals: "Become a DevOps Engineer",
+    },
+    "DevOps Engineer",
+    {},
+    "PREMIUM",
+    new Date("2027-01-15T12:00:00Z"),
+  )
+  render(<RoadmapDisplay roadmap={roadmap} />)
+
+  // Check for the presence of the resource link for curated community resources
+  const resourceLink = screen.getByRole("link", {
+    name: /CNCF Platform Engineering Community/i,
+  })
+
+  // expect the link to have the correct href
+  expect(resourceLink).toHaveAttribute(
+    "href",
+    "https://contribute.cncf.io/community/tcgs/platform-engineering/",
+  )
+  // expect target to be _blank
+  expect(resourceLink).toHaveAttribute("target", "_blank")
+  // expect rel to be noopener noreferrer
+  expect(resourceLink).toHaveAttribute("rel", "noopener noreferrer")
+})
+
+// test roadmap print function fires when button is clicked
+test("prints the roadmap when the print button is clicked", () => {
+  render(<RoadmapDisplay roadmap={roadmap} />)
+  const testRoadmap = jest.spyOn(window, "print").mockImplementation(() => {})
+  const printButton = screen.getByRole("button", { name: /Print Roadmap/i })
+  fireEvent.click(printButton)
+  expect(testRoadmap).toHaveBeenCalledTimes(1)
+  testRoadmap.mockRestore()
+})

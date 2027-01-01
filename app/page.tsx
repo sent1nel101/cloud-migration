@@ -434,7 +434,7 @@ function HomeContent() {
               <PricingSection />
               <button
                 onClick={() => setFormSubmitted(false)}
-                className="btn btn-secondary"
+                className="btn btn-secondary no-print"
                 style={{ margin: "2rem auto", display: "block" }}
               >
                 Generate Another Roadmap
